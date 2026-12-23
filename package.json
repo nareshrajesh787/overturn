@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "An AI appeals agent for physical therapy clinics. It works denied claims and cannot state anything the chart does not prove.",
+  "description": "An AI appeals agent for physical therapy clinics. It works denied claims, and code checks every quote, number and date it writes against the record.",
   "license": "MIT",
   "engines": {
     "node": ">=22.18"

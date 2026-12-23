@@ -2,7 +2,7 @@
 
 **Overturn works the denied claims a physical therapy clinic never gets to.** It reads the denial, finds the proof in the
 patient's chart, and either writes the appeal, corrects the claim, asks the therapist for what is missing, or tells you the
-payer is right. **It cannot state anything the chart does not prove.**
+payer is right. **Every quote, number and date it writes is checked against the record by code.** Meaning is not: that is why a person signs.
 
 For: outpatient PT clinics with one to five locations, where one person does the billing.
 Why they leave money behind: each appeal takes a skilled person's time and is worth perhaps $90-$600.

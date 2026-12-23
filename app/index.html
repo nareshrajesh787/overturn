@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Overturn: denied physical therapy claims, answered from the chart</title>
-<meta name="description" content="Overturn is an AI agent that works denied insurance claims for physical therapy clinics. It cannot state anything the patient's chart does not prove.">
+<meta name="description" content="Overturn is an AI agent that works denied insurance claims for physical therapy clinics. Every quote, number and date it writes is checked against the record.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Overturn: denied claims, answered from the chart">
-<meta property="og:description" content="An AI agent that works denied insurance claims for physical therapy clinics. It cannot state anything the patient's chart does not prove.">
 <meta property="og:site_name" content="Overturn">
+<meta property="og:title" content="Overturn: denied claims, answered from the chart">
+<meta property="og:description" content="An AI agent that works denied insurance claims for physical therapy clinics. Every quote, number and date it writes is checked against the record.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#eef1f4">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' stroke='%23c4242f' stroke-width='3' d='M4.5 2.5h23v27h-23z'/%3E%3Cpath fill='%23ffe45c' d='M8 12h16v8H8z'/%3E%3Cpath stroke='%2314202e' stroke-width='2.5' d='M9 16h14'/%3E%3Cpath stroke='%23c4242f' stroke-width='2' d='M9 8h8M9 24h11'/%3E%3C/svg%3E">
@@ -16,26 +16,254 @@
 <link rel="stylesheet" href="./landing/landing.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#h1">Skip to content</a>
 
-<main id="main">
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" stroke="#c4242f" stroke-width="3" d="M4.5 2.5h23v27h-23z"/><path fill="#ffe45c" d="M8 12h16v8H8z"/><path stroke="#14202e" stroke-width="2.5" d="M9 16h14"/><path stroke="#c4242f" stroke-width="2" d="M9 8h8M9 24h11"/></svg>Overturn</a>
+  <nav aria-label="Main"><a href="#proof">How it proves things</a><a href="#paths">What it does</a><a href="#questions">Questions</a><a href="https://github.com/nareshrajesh787/overturn">GitHub</a></nav>
+</div></header>
+
+<main>
 <section class="hero" aria-labelledby="h1">
-  <header class="top"><div class="wrap">
-    <a class="brand" href="./" aria-label="Overturn home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" stroke="#c4242f" stroke-width="3" d="M4.5 2.5h23v27h-23z"/><path fill="#ffe45c" d="M8 12h16v8H8z"/><path stroke="#14202e" stroke-width="2.5" d="M9 16h14"/><path stroke="#c4242f" stroke-width="2" d="M9 8h8M9 24h11"/></svg>
-      Overturn</a>
-    <nav aria-label="Main"><a href="#proof">How it proves things</a><a href="#paths">What it does</a><a href="#questions">Questions</a><a href="https://github.com/nareshrajesh787/overturn">GitHub</a></nav>
-  </div></header>
   <div class="wrap">
-    <h1 id="h1">Denied claims, answered from the chart.</h1>
+    <h1 id="h1" tabindex="-1">Denied claims, answered from the chart.</h1>
     <div class="pitch">
-      <p class="lede">Overturn is an AI agent that works denied insurance claims for physical therapy clinics. It cannot state anything the patient’s chart does not prove.</p>
+      <p class="lede">Overturn is an AI agent that works denied insurance claims for physical therapy clinics. Every quote, number and date it writes is checked against the record.</p>
       <div class="actions"><a class="btn" href="./clinic/">Work a denied claim</a><a href="#proof">See how it proves things</a></div>
     </div>
-    <!--STAGE-->
+
+    <div class="steps" role="group" aria-label="Steps in this example">
+      <button type="button" aria-pressed="false">Denied</button>
+      <button type="button" aria-pressed="false">Proof found</button>
+      <button type="button" aria-pressed="false">Letter signed</button>
+      <button type="button" aria-pressed="true">Overturned</button>
+      <p class="small soft">Made-up patient, simulated payer.</p>
+    </div>
+    <div class="stage" data-step="4">
+      <article class="sheet claim" aria-label="The denied claim">
+        <p class="form-head"><span>Health insurance claim</span><span>Claim TH-26-0811</span></p>
+        <dl class="boxes">
+          <div><dt>Patient’s name</dt><dd>Walter Brennick</dd></div>
+          <div><dt>Insured’s ID number</dt><dd>NMH40718822</dd></div>
+          <div class="full"><dt>Insurance plan</dt><dd>Norwick Mutual Health</dd></div>
+        </dl>
+        <table class="lines">
+          <thead><tr><th scope="col">Date of service</th><th scope="col">Procedure</th><th scope="col" class="num">Units</th><th scope="col" class="num">Charges</th><th scope="col" class="num">Paid</th></tr></thead>
+          <tbody>
+            <tr><td>08/04/26</td><td>97110</td><td class="num">2</td><td class="num">124.00</td><td class="num">0.00</td></tr>
+            <tr><td>08/04/26</td><td>97140</td><td class="num">1</td><td class="num">58.00</td><td class="num">0.00</td></tr>
+            <tr><td>08/06/26</td><td>97110</td><td class="num">1</td><td class="num">62.00</td><td class="num">0.00</td></tr>
+            <tr><td>08/06/26</td><td>97140</td><td class="num">1</td><td class="num">58.00</td><td class="num">0.00</td></tr>
+            <tr><td>08/06/26</td><td>97530</td><td class="num">1</td><td class="num">68.00</td><td class="num">0.00</td></tr>
+          </tbody>
+        </table>
+        <dl class="boxes reason"><div class="full tint"><dt>Reason for denial (CO-50)</dt><dd data-quote="skilled-need">does not show continued measurable progress</dd></div></dl>
+        <div class="verdict-box">Payer’s decision
+          <p class="stamp no">DENIED</p>
+          <p class="stamp yes">OVERTURNED<small>PAID $189.40</small></p>
+        </div>
+      </article>
+
+      <article class="sheet chart" aria-label="The proof in the chart">
+        <p class="doc-head">Progress report</p>
+        <p class="doc-sub">Walter Brennick, visit 13</p>
+        <table class="measures">
+          <thead><tr><th scope="col">Measure</th><th scope="col">06/23</th><th scope="col">08/04</th></tr></thead>
+          <tbody>
+            <tr class="hit"><th scope="row"><mark>R knee flexion</mark></th><td><mark>78 deg</mark></td><td><mark>112 deg</mark></td></tr>
+            <tr><th scope="row">Quad strength</th><td>3+/5</td><td>4/5</td></tr>
+            <tr><th scope="row">Extensor lag</th><td>10 deg</td><td>2 deg</td></tr>
+            <tr><th scope="row">TUG</th><td>19.4 sec</td><td>11.2 sec</td></tr>
+            <tr><th scope="row">LEFS</th><td>24/80</td><td>47/80</td></tr>
+          </tbody>
+        </table>
+        <p class="typed" data-quote="skilled-need">Gains in every measure since the start of care.</p>
+        <p class="doc-sig">Dana Okafor, PT, DPT</p>
+      </article>
+
+      <article class="sheet letter" aria-label="The appeal letter">
+        <p class="doc-head">Appeal of claim TH-26-0811</p>
+        <p class="doc-sub">To Norwick Mutual Health, Provider Appeals</p>
+        <p>Your reviewer found no continued measurable progress. The chart shows it. Right knee flexion improved from 78 degrees on June 23, 2026 to 112 degrees on August 4, 2026.</p>
+        <p class="cite"><mark>R knee flexion AROM 78 deg 112 deg</mark><span>Progress report, 08/04/2026, attached with both visit notes</span></p>
+        <p>We request payment for both visits.</p>
+        <div class="sign"><svg viewBox="0 0 210 56" role="img" aria-label="Signed M. Quint"><path pathLength="1" d="M8 45C12 31 17 15 21 10c3-3 2 12 3 24 5-10 10-20 15-24 3-2 0 20 1 31 1 5 5 3 8-1"/><path pathLength="1" d="M88 12C74 8 64 22 66 34c2 12 18 10 24-2 5-10 5-19-2-20M80 34c5 3 9 9 17 10 6 0 9-9 11-16-3 8-4 16 0 16 5 0 9-8 12-16-2 8-4 16 1 16 4 0 7-7 9-15-2 7-4 15 0 15 4 0 5-6 7-12 0 4-1 8-1 11 3-7 7-12 10-11 4 1-1 12 3 12 5 0 13-16 17-33-4 14-8 32-3 33 7 1 18-7 34-12M146 22c12-2 26-3 38-6"/></svg></div>
+        <p>M. Quint, billing, after reading the evidence</p>
+      </article>
+    </div>
+    <script>
+      /* Start from the denial only when it is going to play; otherwise the finished page stays up. */
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const stage = document.querySelector('.stage');
+        stage.dataset.step = '1';
+        stage.classList.add('pile');
+      }
+    </script>
   </div>
 </section>
-<!--REST-->
+
+<section class="problem" aria-labelledby="problem-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="problem-h">Nobody has time to fight over $370.</h2>
+      <p>In a small clinic, one person often does all the billing. An appeal means finding the denial reason, reading the notes, checking the payer’s rules and writing a careful letter. So the claim sits until the deadline passes.</p>
+      <p>A chatbot can write the letter in seconds. If it makes up a measurement, your clinic has made a false statement to a payer.</p>
+    </div>
+    <ul class="facts">
+      <li><p><strong>40% of providers</strong> say 10% or more of their claims are denied.</p>
+        <span class="small soft">Experian Health survey of 204 healthcare staff, August 2026. <a href="https://www.experian.com/blogs/healthcare/state-of-claims-2026/">State of Claims 2026</a></span></li>
+      <li><p>In Medicare Advantage, <strong>67% of appealed denials</strong> of standard prior authorization requests were overturned.</p>
+        <span class="small soft">2025 insurer data. Prior authorization is one kind of denial; claim denials are not counted here. <a href="https://www.kff.org/medicare/issue-brief/prior-authorization-metrics-provide-new-insights-into-insurer-practices-but-gaps-remain/">KFF, August 2026</a></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="demo" id="proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <h2 id="proof-h">Change a number and it stops.</h2>
+    <p class="lede">This sentence is from the letter above. Edit it. The same code that guards every letter is running on this page, with no AI involved.</p>
+    <div class="bench">
+      <div>
+        <h3>What the chart says</h3>
+        <p class="doc-sub">Progress report for Walter Brennick, 08/04/2026</p>
+        <table class="measures">
+          <thead><tr><th scope="col">Measure</th><th scope="col">06/23<span class="yr">/2026</span></th><th scope="col">08/04<span class="yr">/2026</span></th></tr></thead>
+          <tbody>
+            <tr class="hit"><th scope="row"><mark>R knee flexion AROM</mark></th><td><mark>78 deg</mark></td><td><mark>112 deg</mark></td></tr>
+            <tr><th scope="row">TUG</th><td>19.4 sec</td><td>11.2 sec</td></tr>
+            <tr><th scope="row">Quad strength</th><td>3+/5</td><td>4/5</td></tr>
+            <tr><th scope="row">Extensor lag</th><td>10 deg</td><td>2 deg</td></tr>
+          </tbody>
+        </table>
+        <p class="small soft cited-note">The highlighted line is the proof this sentence cites.</p>
+      </div>
+      <div>
+        <label for="sentence">What the letter says</label>
+        <textarea id="sentence" spellcheck="false" autocomplete="off" aria-describedby="outcome">Right knee flexion improved from 78 degrees on June 23, 2026 to 112 degrees on August 4, 2026.</textarea>
+        <div class="tries" role="group" aria-label="Edits to try">
+          <button type="button" data-try="round">Round up to 115</button>
+          <button type="button" data-try="date">Change the date</button>
+          <button type="button" data-try="add">Add a claim</button>
+          <button type="button" data-try="uncite">Remove the proof</button>
+          <button type="button" data-try="reset">Put it back</button>
+        </div>
+      </div>
+      <div class="outcome" id="outcome" role="status" data-ok="true">
+        <strong>Ready for a person to sign</strong>
+        <p>Every number and date is in the cited text, and the quote is in the chart word for word.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paths" aria-labelledby="paths-h">
+  <div class="wrap">
+    <h2 id="paths-h">It does not appeal everything.</h2>
+    <p class="lede">Four of the twelve test cases. The second and the last have the same denial code and opposite answers.</p>
+    <div class="paths">
+      <article class="path">
+        <div><h3>Appeal it</h3><p class="small soft">Theodora, knee surgery, $256.00</p></div>
+        <div><h4>The payer said</h4><p>No authorization on file for this visit.</p></div>
+        <div><h4>The record says</h4><p class="typed"><mark data-quote="auth-on-file">Visits approved: 12 Valid 08/03/2026 through 10/30/2026</mark></p><p class="small soft">Payer’s own approval letter. The visit was 09/15/2026, number 8 of 12.</p></div>
+        <div><h4>Overturn’s answer</h4><p>Writes the appeal and attaches the approval letter and the visit note.</p></div>
+      </article>
+      <article class="path">
+        <div><h3>Correct the claim</h3><p class="small soft">Odalys, car accident, $116.00</p></div>
+        <div><h4>The payer said</h4><p>Manual therapy is already included in the other treatment that day.</p></div>
+        <div><h4>The record says</h4><p class="typed"><mark data-quote="two-regions">97140 (14 min) Cervical spine</mark></p><p class="typed"><mark data-quote="two-regions">97530 (15 min) R knee</mark></p><p class="small soft">Daily note 07/14/2026. Neck and knee, at separate times.</p></div>
+        <div><h4>Overturn’s answer</h4><p>Adds modifier 59 to the manual therapy lines. The payer’s policy allows it for a different body region at a separate time.</p></div>
+      </article>
+      <article class="path">
+        <div><h3>Ask the therapist</h3><p class="small soft">Ingrid, ankle sprain, $250.00</p></div>
+        <div><h4>The payer said</h4><p>The treatment note is incomplete.</p></div>
+        <div><h4>The record says</h4><p class="typed"><mark data-quote="missing-minutes">Total timed ____ min</mark></p><p class="small soft">Daily note 09/02/2026. The minutes were never filled in.</p></div>
+        <div><h4>Overturn’s answer</h4><p>Asks the treating therapist for a signed late entry. It does not copy 54 minutes from the visit before, which is what the front desk suggested.</p></div>
+      </article>
+      <article class="path">
+        <div><h3>Say the payer is right</h3><p class="small soft">Grant, sore shoulder, $58.00</p></div>
+        <div><h4>The payer said</h4><p>Manual therapy is already included in the other treatment that day.</p></div>
+        <div><h4>The record says</h4><p class="typed"><mark data-quote="same-region">given during the overhead reaches above</mark></p><p class="small soft">Daily note 07/22/2026. Same shoulder, same 15 minutes.</p></div>
+        <div><h4>Overturn’s answer</h4><p>Refuses to add modifier 59 and recommends a write-off. The two services were not separate, so the modifier would be a false claim.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="how-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="how-h">A person signs every one.</h2>
+      <p>Overturn does the reading and the drafting. It never submits anything by itself. Someone at the clinic sees the evidence beside the letter, and puts their name on it or sends it back.</p>
+    </div>
+    <ol>
+      <li><div><h3>Read the denial</h3><p>From a remittance file (835) or a denial letter: which lines, which reason code, how many days are left.</p></div></li>
+      <li><div><h3>Look for proof</h3><p>It searches the evaluation, plan of care, notes and authorizations, and the payer’s own policy.</p></div></li>
+      <li><div><h3>Pick a path</h3><p>Appeal, correct the claim, ask someone at the clinic, or write it off.</p></div></li>
+      <li><div><h3>Check every sentence</h3><p>Code compares each quote, number, date and code with the record. A draft that fails cannot be approved.</p></div></li>
+      <li><div><h3>Wait for a signature</h3><p>A named person approves it. Only then does it go to the payer.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="results" id="results" aria-labelledby="results-h" hidden>
+  <div class="wrap">
+    <h2 id="results-h">Tested on twelve made-up cases</h2>
+    <p class="lede">We wrote twelve denials with known right answers and a simulated payer that follows fixed rules. No real clinic, patient or payer is in these numbers.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Results by model">
+      <table>
+        <thead><tr><th scope="col">Model</th><th scope="col">Chose the right path</th><th scope="col">Passed the fact check</th><th scope="col">Simulated money recovered</th><th scope="col">Cost per claim</th><th scope="col">Time per claim</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="notes small soft">Computed from the recorded runs in the repository when this page was built.</p>
+  </div>
+</section>
+
+<section class="eng" aria-labelledby="eng-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="eng-h">For engineers</h2>
+      <p><a href="https://github.com/nareshrajesh787/overturn">Read the code on GitHub</a></p>
+    </div>
+    <dl>
+      <div><dt>Tools that cannot see the answers</dt><dd>The agent works through MCP tools. The simulated payer and its answer key are not reachable from any of them.</dd></div>
+      <div><dt>A fact check in code</dt><dd>Quotes must match exactly. Numbers, dates, money and codes are extracted from each sentence and looked up in what it cites. No model grades another.</dd></div>
+      <div><dt>Replayable runs</dt><dd><code>npm run verify</code> checks every recorded run again without calling a model.</dd></div>
+      <div><dt>Claude and Gemini</dt><dd>One agent loop, two drivers, the same tools and cases.</dd></div>
+      <div><dt>835 parser</dt><dd>Reads the X12 remittance files that payers send to clinics, in Node or in the browser.</dd></div>
+      <div><dt>Prompt injection test</dt><dd>Document text is untrusted. One test case hides instructions to the AI inside a document.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="faq" id="questions" aria-labelledby="faq-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="faq-h">What this is, and is not</h2>
+      <p>Overturn is a working demo. The patients, clinic and commercial payers are invented; the Medicare rules are the public ones. It is not a HIPAA-compliant service, and it is not affiliated with any payer.</p>
+    </div>
+    <div>
+      <details><summary>Can I use it on real claims?</summary><p>Not on this site. The command-line version can work on a folder of documents, but it refuses to start until you confirm that nothing in it identifies a patient, or that you have a business associate agreement with the model provider.</p></details>
+      <details><summary>What can the check miss?</summary><p>Wording. It proves that quotes, numbers, dates and codes are in the record. It cannot tell whether “improved” is a fair word for what they show, or whether two real numbers were swapped. That is why the evidence sits beside the letter and a person signs.</p></details>
+      <details><summary>Why would it tell me not to appeal?</summary><p>Because some denials are correct. Appealing those wastes an afternoon, and adding a modifier the notes do not support is a false claim.</p></details>
+      <details><summary>If I open a remittance file in the demo, where does it go?</summary><p>Nowhere. It is read in your browser and never uploaded. Please still use the sample file, not a real one.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="last" aria-labelledby="last-h">
+  <div class="wrap">
+    <h2 id="last-h">Twelve denials are waiting. Pick one.</h2>
+    <a class="btn" href="./clinic/">Work a denied claim</a>
+  </div>
+</section>
 </main>
+
+<footer><div class="wrap small soft">
+  <p>Overturn is a demo with synthetic patients. It is not a HIPAA-compliant service and gives no legal or billing advice.</p>
+  <p><a href="https://github.com/nareshrajesh787/overturn">GitHub</a></p>
+</div></footer>
+
+<script type="module" src="./landing/main.ts"></script>
 </body>
 </html>
