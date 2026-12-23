@@ -37,11 +37,13 @@ export function Workspace({ file, saved }: { file: CaseFile; saved: Saved }) {
   const check = useMemo(() => (decision ? checkDecision(file, decision) : null), [file, decision]);
   const originals = useMemo(() => new Map((original ? statementsOf(original) : []).map((p) => [p.where, p.statement.text])), [original]);
 
+  // Open on the patient's chart rather than the payer's own letter.
+  const opening = proofs.find((p) => !['denial_letter', 'payer_policy', 'billing_note'].includes(file.docs.find((d) => d.id === p.docId)?.kind ?? 'denial_letter')) ?? proofs[0];
   const [selection, setSelection] = useState<Selection | null>(() => {
-    const first = proofs[0];
+    const first = opening;
     return first ? { where: first.usedBy[0]!, n: first.n } : null;
   });
-  const [openDoc, setOpenDoc] = useState(() => proofs[0]?.docId ?? file.docs[0]?.id ?? '');
+  const [openDoc, setOpenDoc] = useState(() => opening?.docId ?? file.docs[0]?.id ?? '');
   const [side, setSide] = useState<'documents' | 'trail'>('documents');
   const [sheet, setSheet] = useState(false);
   const [justDecided, setJustDecided] = useState(false);

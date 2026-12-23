@@ -44,3 +44,6 @@ if (bench) whenNear('.bench', () => void import('./demo.ts').then((m) => m.start
 
 const results = document.querySelector<HTMLElement>('.results');
 if (results) whenNear('.how', () => void import('./results.ts').then((m) => m.showResults(results)));
+
+const wall = document.querySelector<HTMLElement>('.wall');
+if (wall) whenNear('.wall', () => void import('./wall.ts').then((m) => m.showWall(wall)));

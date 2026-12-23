@@ -26,7 +26,7 @@
 <main>
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
-    <h1 id="h1" tabindex="-1">Denied claims, answered from the chart.</h1>
+    <h1 id="h1" tabindex="-1">Denied claims, answered <span class="hl">from the chart.</span></h1>
     <div class="pitch">
       <p class="lede">Overturn is an AI agent that works denied insurance claims for physical therapy clinics. Every quote, number and date it writes is checked against the record.</p>
       <div class="actions"><a class="btn" href="./clinic/">Work a denied claim</a><a href="#proof">See how it proves things</a></div>
@@ -100,6 +100,15 @@
       }
     </script>
   </div>
+</section>
+
+<section class="strip" aria-label="Test results in brief">
+  <ul class="wrap">
+    <li><b>17 of 18</b><span>right calls on claims it had never seen</span></li>
+    <li><b>About 1¢</b><span>of AI cost for each claim worked</span></li>
+    <li><b>12 + 6</b><span>made-up denials, practice and unseen</span></li>
+    <li><b>0</b><span>claims sent without a person signing</span></li>
+  </ul>
 </section>
 
 <section class="problem" aria-labelledby="problem-h">
@@ -254,8 +263,10 @@
 
 <section class="last" aria-labelledby="last-h">
   <div class="wrap">
-    <h2 id="last-h">Twelve denials are waiting. Pick one.</h2>
-    <a class="btn" href="./clinic/">Work a denied claim</a>
+    <h2 id="last-h">Twelve denials on the desk. Pick one.</h2>
+    <p class="lede">Each card is a made-up claim. The stamp is what Overturn recommends doing with it.</p>
+    <ul class="wall"></ul>
+    <a class="btn" href="./clinic/">Open the whole worklist</a>
   </div>
 </section>
 </main>
