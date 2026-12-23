@@ -8,11 +8,11 @@ export interface Proof {
     doc: string;
     /** The cited quote must contain at least one. Left out: any quote from the document will do. */
     phrases?: string[];
+    /** A second source that must be quoted as well, for proof that takes a comparison. */
+    and?: { doc: string; phrases: string[] };
   }[];
   /** Claim lines this proof decides. Left out: the whole appeal. */
   lines?: number[];
-  /** The payer already holds its own rules, so these need not be enclosed. */
-  enclosed?: false;
 }
 
 export interface Answer {
@@ -43,7 +43,7 @@ export const ANSWERS: Record<string, Answer> = {
     proofs: [
       {
         missing: 'an objective measure showing progress since the start of care, from the progress report',
-        any: [{ doc: 'progress', phrases: ['112 deg', '11.2 sec', '11 reps', '47/80', 'lacks 3 deg', '3+/5 4/5', '10 deg 2 deg', 'reciprocal up', 'gains in every measure'] }],
+        any: [{ doc: 'progress', phrases: ['112 deg', '11.2 sec', '11 reps', '47/80', 'lacks 3 deg', '3+/5 4/5', '10 deg 2 deg', 'reciprocal up', 'gains in every measure'] }, { doc: 'note-0804', phrases: ['112'], and: { doc: 'eval', phrases: ['78 deg'] } }],
       },
       {
         missing: 'evidence that the treatment needed the skills of a therapist',
@@ -114,7 +114,7 @@ export const ANSWERS: Record<string, Answer> = {
     proofs: [
       {
         missing: 'a payer-level acknowledgment (277CA) showing we accepted this claim within 90 days of service',
-        any: [{ doc: 'report-0715', phrases: ['A2:20', 'Accepted for processing', 'NM261960040877'] }],
+        any: [{ doc: 'report-0715', phrases: ['NM261960040877', 'TH-26-0427 04/21/2026 265.00 A2:20 Accepted for processing'] }],
       },
     ],
     toCorrection: 'A corrected claim does not change the date the original was filed. The time limit denial stands. Send proof of timely filing with an appeal.',
@@ -123,7 +123,7 @@ export const ANSWERS: Record<string, Answer> = {
   'unsigned-plan': {
     path: 'appeal',
     lesson: 'Since 2025 a referral on file plus proof the plan reached the physician within 30 days replaces the missing signature.',
-    pays: { 1: 4390, 2: 1952, 3: 2203, 4: 2403, 5: 1952 },
+    pays: { 1: 4406, 2: 1952, 3: 2203, 4: 2403, 5: 1952 },
     proofs: [
       {
         missing: 'a signed and dated order or referral from the treating practitioner',
@@ -160,11 +160,6 @@ export const ANSWERS: Record<string, Answer> = {
     lesson: 'Medicare covers skilled maintenance: the test is whether a therapist is needed, not whether the patient will improve.',
     pays: { 1: 4806, 2: 1952, 3: 2403, 4: 1952, 5: 2650 },
     proofs: [
-      {
-        missing: 'the coverage rule for maintenance therapy, which is the basis on which these visits could be paid',
-        any: [{ doc: 'policy', phrases: ['does not depend on whether', 'maintain function', 'prevent or slow decline', 'carry out a maintenance program', 'Jimmo'] }],
-        enclosed: false,
-      },
       {
         missing: 'evidence that this patient needed a therapist, rather than a home program, to hold function safely',
         any: [

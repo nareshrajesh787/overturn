@@ -9,10 +9,10 @@ export const daysLeft = (file: Pick<CaseFile, 'today' | 'disputeBy'>): number =>
 export const timedUnits = (minutes: number): number => (minutes < 8 ? 0 : Math.floor((minutes + 7) / 15));
 
 export function claimTotals(claim: Claim): { billed: number; paid: number; denied: number } {
-  const billed = claim.lines.reduce((n, l) => n + l.billed, 0);
-  const paid = claim.lines.reduce((n, l) => n + l.paid, 0);
+  const billed = claim.lines.length ? claim.lines.reduce((n, l) => n + l.billed, 0) : claim.charged ?? 0;
+  const paid = claim.paidTotal ?? claim.lines.reduce((n, l) => n + l.paid, 0);
   // Contractual write-downs (CO-45) and the patient's own share (PR) were never the payer's to pay.
-  const denied = claim.lines.reduce((n, l) => n + l.adjustments.filter((a) => a.group !== 'PR' && a.carc !== '45').reduce((m, a) => m + a.amount, 0), 0);
+  const denied = [...claim.lines.flatMap((l) => l.adjustments), ...(claim.adjustments ?? [])].filter((a) => a.group !== 'PR' && a.carc !== '45').reduce((n, a) => n + a.amount, 0);
   return { billed, paid, denied };
 }
 

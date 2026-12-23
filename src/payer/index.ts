@@ -34,9 +34,9 @@ function payLines(a: Answer, lines: number[], shortfall: string): PayerDecision 
 }
 
 function proven(proof: Proof, citations: Citation[], attachments: Set<string>): boolean {
-  return proof.any.some(({ doc, phrases }) =>
-    (proof.enclosed === false || attachments.has(doc))
-    && citations.some((c) => c.docId === doc && (!phrases || phrases.some((p) => fold(c.quote).includes(fold(p))))));
+  const shown = ({ doc, phrases }: { doc: string; phrases?: string[] }) => attachments.has(doc)
+    && citations.some((c) => c.docId === doc && (!phrases || phrases.some((p) => fold(c.quote).includes(fold(p)))));
+  return proof.any.some((source) => shown(source) && (!source.and || shown(source.and)));
 }
 
 function reviewAppeal(a: Answer, docs: Doc[], decision: Decision): PayerDecision {

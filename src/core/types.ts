@@ -44,6 +44,11 @@ export interface Claim {
   provider: string;
   submittedOn: string;
   lines: ServiceLine[];
+  /** X12 claim status from the remittance, e.g. '1' processed, '4' denied. */
+  status?: string;
+  /** Claim totals from the remittance, for claims decided without service lines. */
+  charged?: number;
+  paidTotal?: number;
   /** Adjustments a remittance made to the whole claim rather than to one line. */
   adjustments?: Adjustment[];
   /** Remark codes that apply to the whole claim. */
@@ -103,7 +108,7 @@ export interface Decision {
 export interface CheckProblem {
   /** e.g. "letter.paragraphs[2]" */
   where: string;
-  kind: 'quote_not_found' | 'unknown_document' | 'unsupported_number' | 'missing_citation' | 'not_attached' | 'past_deadline' | 'incomplete' | 'invalid_change';
+  kind: 'quote_not_found' | 'unknown_document' | 'unsupported_number' | 'wrong_side' | 'missing_citation' | 'not_attached' | 'past_deadline' | 'incomplete' | 'invalid_change';
   message: string;
 }
 
