@@ -8,6 +8,8 @@ import { DriverError, type ModelDriver, type RoleRequest } from './driver.ts';
 
 const MODEL = /^(haiku|sonnet|opus|fable|claude-[a-z0-9.-]+)$/;
 const KILL_GRACE_MS = 5_000;
+/** How long to wait for the last output after the CLI has exited. */
+const DRAIN_MS = 2_000;
 
 interface ModelUsage {
   inputTokens?: number;
@@ -58,40 +60,64 @@ interface Exit {
   stopped: string | undefined;
 }
 
+/** Resolves once the CLI is gone, even if something it started still holds its output open. Leaves no process behind. */
 function runCli(command: string, args: string[], cwd: string, request: RoleRequest): Promise<Exit> {
   return new Promise((resolve, reject) => {
     const env = { ...process.env };
     delete env.GEMINI_API_KEY;
-    const child = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
+    // Its own process group, so that stopping it also stops whatever it started.
+    const child = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
     let stdout = '';
     let stderr = '';
     let stopped: string | undefined;
+    let exited = false;
+    let code: number | null = null;
     let forceKill: NodeJS.Timeout | undefined;
-    const stop = (reason: string) => {
-      if (stopped) return;
-      stopped = reason;
-      child.kill('SIGTERM');
-      forceKill = setTimeout(() => child.kill('SIGKILL'), KILL_GRACE_MS);
+    let drain: NodeJS.Timeout | undefined;
+    const killGroup = (signal: NodeJS.Signals) => {
+      if (child.pid === undefined) return;
+      try {
+        process.kill(-child.pid, signal);
+      } catch {
+        // The whole group has already gone.
+      }
     };
-    const timeout = setTimeout(() => stop(`timed out after ${request.timeoutMs / 1000}s`), request.timeoutMs);
-    const onAbort = () => stop('aborted');
     const cleanUp = () => {
       clearTimeout(timeout);
       clearTimeout(forceKill);
+      clearTimeout(drain);
       request.signal?.removeEventListener('abort', onAbort);
     };
+    const finish = () => {
+      cleanUp();
+      killGroup('SIGKILL');
+      child.stdout.destroy();
+      child.stderr.destroy();
+      resolve({ code, stdout, stderr, stopped });
+    };
+    const stop = (reason: string) => {
+      if (stopped || exited) return;
+      stopped = reason;
+      killGroup('SIGTERM');
+      forceKill = setTimeout(() => killGroup('SIGKILL'), KILL_GRACE_MS);
+    };
+    const onAbort = () => stop('aborted');
+    const timeout = setTimeout(() => stop(`timed out after ${request.timeoutMs / 1000}s`), request.timeoutMs);
     request.signal?.addEventListener('abort', onAbort);
-    if (request.signal?.aborted) onAbort(); // It may have fired while the files were being written.
     child.stdout.setEncoding('utf8').on('data', (chunk: string) => (stdout += chunk));
     child.stderr.setEncoding('utf8').on('data', (chunk: string) => (stderr += chunk));
     child.once('error', (error) => {
       cleanUp();
       reject(new DriverError(`could not run ${command}: ${error.message}`, 0));
     });
-    child.once('close', (code) => {
-      cleanUp();
-      resolve({ code, stdout, stderr, stopped });
+    child.once('exit', (exitCode) => {
+      exited = true;
+      code = exitCode;
+      if (stopped) finish();
+      else drain = setTimeout(finish, DRAIN_MS);
     });
+    child.once('close', () => { if (exited) finish(); });
+    if (request.signal?.aborted) onAbort(); // It may have fired while the files were being written.
   });
 }
 
@@ -119,7 +145,7 @@ export function createClaudeDriver(command = 'claude'): ModelDriver {
       if (stopped || code !== 0 || !result || result.is_error || typeof costUsd !== 'number') {
         const detail = [result?.subtype, result?.result, stderr.trim()].filter(Boolean).join(': ').slice(0, 400);
         const what = stopped ?? (code !== 0 ? `claude exited with code ${code}` : 'claude reported a failure');
-        throw new DriverError(`${request.role}: ${what}${detail ? ` (${detail})` : ''}`, costUsd ?? request.budgetUsd, stopped?.startsWith('timed out') || /budget|max_turns/.test(result?.subtype ?? ''));
+        throw new DriverError(`${request.role}: ${what}${detail ? ` (${detail})` : ''}`, costUsd ?? request.budgetUsd, stopped?.startsWith('timed out') || /budget|max_turns/.test(result?.subtype ?? '') || /prompt is too long/i.test(result?.result ?? ''));
       }
 
       const models = Object.entries(result.modelUsage ?? {});

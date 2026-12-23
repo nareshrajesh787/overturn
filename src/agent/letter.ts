@@ -54,7 +54,8 @@ dl { display: grid; grid-template-columns: max-content 1fr; gap: .1em 1.2em; mar
 .sign { margin-top: 2.5em; } .sign div { border-top: 1px solid #111; width: 3in; margin-top: 2.6em; padding-top: .2em; font-size: 9.5pt; }
 .proof { break-before: page; } .proof li { margin-bottom: .9em; break-inside: avoid; } .proof span { display: block; font-size: 9.5pt; color: #444; }
 table { border-collapse: collapse; width: 100%; margin: 1em 0; } th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #bbb; padding: .4em .6em .4em 0; }
-.stop { border: 2px solid #a00; padding: .8em 1em; margin-bottom: 1.5em; } @media print { body { margin: 0; padding: 0; max-width: none; } }`;
+.stop { border: 2px solid #a00; padding: .8em 1em; margin-bottom: 1.5em; } .draft { background: #fff3c4; border: 1px solid #b58900; padding: .5em 1em; margin-bottom: 1.5em; font-weight: bold; }
+@media print { body { margin: 0; padding: 0; max-width: none; } .draft { display: none; } }`;
 
 function page(title: string, body: string, check: CheckResult): string {
   const stop = check.ok ? '' : `<div class="stop"><strong>Do not send. This draft failed the fact check.</strong><ul>${check.problems.map((p) => `<li>${e(p.where)}: ${e(p.message)}</li>`).join('')}</ul></div>`;
@@ -62,7 +63,7 @@ function page(title: string, body: string, check: CheckResult): string {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>${e(title)}</title><style>${STYLE}</style></head>
-<body>${stop}${body}</body></html>
+<body><div class="draft">Draft. Not reviewed, not sent.</div>${stop}${body}</body></html>
 `;
 }
 

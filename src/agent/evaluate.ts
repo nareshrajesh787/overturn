@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import { checkDecision, money } from '../core/index.ts';
 import type { CaseFile, CheckResult, Decision, PayerDecision, Run } from '../core/types.ts';
-import { getCase } from '../data/index.ts';
 import { adjudicate, answerFor } from '../payer/index.ts';
 import { baselineDecision } from './baseline.ts';
 import { DriverError, type ModelDriver } from './drivers/driver.ts';
@@ -122,16 +121,36 @@ export function resultsTable(runs: Run[]): string {
 
 const plain = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
 
+/** Claude reports the full name behind a short one ("haiku" runs "claude-haiku-..."). A failed run may only know the name asked for. */
+function plausibleModel(strategy: string, model: unknown): boolean {
+  if (strategy === 'baseline') return model === 'none';
+  if (typeof model !== 'string') return false;
+  return model === strategy || (!strategy.startsWith('gemini-') && model.startsWith(strategy.startsWith('claude-') ? strategy : `claude-${strategy}-`));
+}
+
+const COUNTS = ['costUsd', 'inputTokens', 'cachedInputTokens', 'outputTokens', 'wallMs'] as const;
+
+/** These cannot be worked out again, so all that can be asked is that they make sense. */
+function usageProblems(run: Run): string[] {
+  const usage: Partial<Run['usage']> = run.usage ?? {};
+  const problems = COUNTS.filter((key) => !Number.isFinite(usage[key]) || usage[key]! < 0 || (key !== 'costUsd' && !Number.isInteger(usage[key]))).map((key) => `usage.${key} is not a possible value`);
+  if (!plausibleModel(run.strategy, usage.model)) problems.push(`model "${usage.model}" does not fit strategy "${run.strategy}"`);
+  if (run.strategy === 'baseline' && COUNTS.some((key) => usage[key] !== 0)) problems.push('the baseline uses no model, so its usage must be zero');
+  if (typeof run.recordedAt !== 'string' || Number.isNaN(Date.parse(run.recordedAt)) || new Date(run.recordedAt).toISOString() !== run.recordedAt) problems.push('recordedAt is not a timestamp');
+  return problems;
+}
+
 /** Every way in which a recorded run differs from what the code produces today. Uses no model. */
-export function verifyRun(name: string, run: Run): string[] {
+export function verifyRun(name: string, run: Run, cases: CaseFile[]): string[] {
   const problems: string[] = [];
   const same = (what: string, recorded: unknown, now: unknown) => {
     if (!isDeepStrictEqual(recorded, plain(now))) problems.push(`${what} does not match`);
   };
-  if (run.schema !== 1) return ['unknown schema'];
+  if (run?.schema !== 1) return ['unknown schema'];
   if (name !== fileName(run)) problems.push('file name does not match the run inside');
-  const file = getCase(run.caseId);
-  if (!file) return [`no case "${run.caseId}"`];
+  const file = cases.find((c) => c.id === run.caseId);
+  if (!file) return [`"${run.caseId}" is not a case of this set`];
+  problems.push(...usageProblems(run));
 
   if (run.strategy === 'baseline') {
     same('steps', run.steps, []);
@@ -153,17 +172,42 @@ export function verifyRun(name: string, run: Run): string[] {
   return problems;
 }
 
-export async function verify(dir: string, log: (line: string) => void): Promise<boolean> {
+/** Runs that must be there, given the ones that are: every case, in every trial up to the highest. Hiding a bad run leaves a gap. */
+function gaps(names: string[], cases: CaseFile[], log: (line: string) => void): string[] {
+  const trials = new Map<string, number>();
+  for (const name of names) {
+    const [, strategy, trial] = /^.+?__(.+)__([1-9]\d*)\.json$/.exec(name) ?? [];
+    if (strategy) trials.set(strategy, Math.max(trials.get(strategy) ?? 0, Number(trial)));
+  }
+  const present = new Set(names);
+  const missing: string[] = [];
+  for (const [strategy, last] of trials) {
+    log(`${strategy}: ${cases.length} cases, ${last} trial${last === 1 ? '' : 's'}`);
+    if (last > names.length) {
+      missing.push(`${strategy}: trial ${last} is recorded, but not the trials before it`);
+      continue;
+    }
+    for (let trial = 1; trial <= last; trial++) for (const { id } of cases) {
+      const name = fileName({ caseId: id, strategy, trial });
+      if (!present.has(name)) missing.push(`${name}: MISSING, though other runs of the same strategy are recorded`);
+    }
+  }
+  return missing;
+}
+
+export async function verify(dir: string, cases: CaseFile[], log: (line: string) => void): Promise<boolean> {
   const names = (await readdir(dir).catch(() => [] as string[])).filter((n) => n.endsWith('.json')).sort();
   if (!names.length) {
     log(`No recorded runs in ${dir}.`);
     return false;
   }
+  const missing = gaps(names, cases, log);
+  for (const problem of missing) log(problem);
   let bad = 0;
   for (const name of names) {
     let problems: string[];
     try {
-      problems = verifyRun(name, JSON.parse(await readFile(join(dir, name), 'utf8')) as Run);
+      problems = verifyRun(name, JSON.parse(await readFile(join(dir, name), 'utf8')) as Run, cases);
     } catch (error) {
       problems = [`cannot be read as a run: ${error instanceof Error ? error.message : String(error)}`];
     }
@@ -171,5 +215,7 @@ export async function verify(dir: string, log: (line: string) => void): Promise<
     for (const problem of problems) log(`${name}: ${problem}`);
   }
   log(bad ? `${bad} of ${names.length} runs do NOT match.` : `All ${names.length} runs match: tool steps, fact check and payer decision.`);
-  return bad === 0;
+  if (missing.length) log('The set of runs is NOT complete.');
+  log('Cost, tokens, model, time and the reason an agent stopped are shown as recorded. They cannot be re-checked.');
+  return bad === 0 && missing.length === 0;
 }

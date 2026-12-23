@@ -61,6 +61,8 @@ const inputs = new Map(TOOLS.map((tool) => [tool.name, compile(tool.inputSchema)
 
 class ToolError extends Error {}
 
+const remarkText = (codes: string[]) => codes.map((r) => (RARC[r] ? `${r} (${RARC[r]})` : r)).join(', ');
+
 function describeClaim(file: CaseFile): string {
   const { claim } = file;
   const totals = claimTotals(claim);
@@ -68,7 +70,7 @@ function describeClaim(file: CaseFile): string {
   const lines = claim.lines.map((line) => [
     `Line ${line.line}: ${line.date}, CPT ${line.cpt} (${CPT[line.cpt]?.name ?? 'name not known'}), modifiers ${line.modifiers.join(', ') || 'none'}, units ${line.units}, billed ${money(line.billed)}, paid ${money(line.paid)}`,
     ...line.adjustments.map((a) => `  adjusted ${money(a.amount)}, code ${a.group}-${a.carc}`),
-    ...(line.remarks.length ? [`  remark codes ${line.remarks.map((r) => (RARC[r] ? `${r} (${RARC[r]})` : r)).join(', ')}`] : []),
+    ...(line.remarks.length ? [`  remark codes ${remarkText(line.remarks)}`] : []),
     ...(line.adjustments.length || line.remarks.length ? [`  meaning: ${denialText(line)}`] : []),
   ].join('\n'));
   return [
@@ -79,7 +81,9 @@ function describeClaim(file: CaseFile): string {
     `Billed ${money(totals.billed)}, paid ${money(totals.paid)}, denied ${money(totals.denied)}`,
     `Today is ${file.today}. Last day to dispute: ${file.disputeBy} (${days < 0 ? `${-days} days ago: the deadline has passed` : `${days} days left`}).`,
     ...(claim.adjustments?.length ? [`Adjusted on the whole claim: ${claim.adjustments.map((a) => `${money(a.amount)}, code ${a.group}-${a.carc}`).join('; ')}. Meaning: ${denialText({ adjustments: claim.adjustments })}`] : []),
-    '', ...lines,
+    ...(claim.remarks?.length ? [`Remark codes on the whole claim: ${remarkText(claim.remarks)}`] : []),
+    ...([...(claim.remarks ?? []), ...claim.lines.flatMap((line) => line.remarks)].includes('MA130') ? ['MA130 means this claim cannot be appealed. The payer could not process it: the clinic has to correct it and send it as a new claim.'] : []),
+    '', ...(lines.length ? lines : ['No service lines are listed: the payer decided the claim as a whole.']),
   ].join('\n');
 }
 

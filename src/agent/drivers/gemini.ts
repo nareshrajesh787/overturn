@@ -158,6 +158,8 @@ export function createGeminiDriver(options: GeminiOptions = {}): ModelDriver {
           signal,
         );
 
+        // Out of output room is the model falling short; every other odd status is the service.
+        if (reply.status === 'incomplete') agentFault = true;
         if (!reply.usage) throw new Error('Gemini reported no token usage, so the cost is unknown');
         const price = priceOf(request.model, now());
         const cached = reply.usage.total_cached_tokens ?? 0;
