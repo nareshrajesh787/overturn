@@ -1,0 +1,78 @@
+{
+ "schema": 1,
+ "caseId": "filed-on-time",
+ "strategy": "baseline",
+ "trial": 1,
+ "recordedAt": "2026-12-23T22:46:08.625Z",
+ "steps": [],
+ "decision": {
+  "path": "appeal",
+  "whyDenied": "The payer denied this claim.",
+  "reasoning": [
+   {
+    "text": "The services were medically necessary and should be paid.",
+    "citations": []
+   }
+  ],
+  "confidence": "medium",
+  "letter": {
+   "subject": "Appeal of claim TH-26-0427",
+   "paragraphs": [
+    {
+     "text": "We are writing to appeal the denial of claim TH-26-0427.",
+     "citations": []
+    },
+    {
+     "text": "The patient required skilled physical therapy. The treatment was medically necessary, was provided by a licensed therapist and helped the patient make progress.",
+     "citations": []
+    },
+    {
+     "text": "We request that you reverse the denial and pay the claim in full.",
+     "citations": []
+    }
+   ],
+   "attachments": []
+  }
+ },
+ "check": {
+  "ok": false,
+  "problems": [
+   {
+    "where": "reasoning[0]",
+    "kind": "missing_citation",
+    "message": "Nothing on file is cited for: \"The services were medically necessary and should be paid.\""
+   },
+   {
+    "where": "reasoning",
+    "kind": "incomplete",
+    "message": "The reasoning must rest on at least one document."
+   },
+   {
+    "where": "letter.paragraphs[1]",
+    "kind": "missing_citation",
+    "message": "Nothing on file is cited for: \"The patient required skilled physical therapy.\""
+   },
+   {
+    "where": "letter",
+    "kind": "incomplete",
+    "message": "The letter cites no evidence."
+   }
+  ],
+  "statements": 4,
+  "citations": 0
+ },
+ "payer": {
+  "result": "upheld",
+  "recovered": 0,
+  "explanation": "The denial is upheld. We did not find: a payer-level acknowledgment (277CA) showing we accepted this claim within 90 days of service."
+ },
+ "correctPath": true,
+ "usage": {
+  "model": "none",
+  "costUsd": 0,
+  "inputTokens": 0,
+  "cachedInputTokens": 0,
+  "outputTokens": 0,
+  "wallMs": 0
+ }
+}

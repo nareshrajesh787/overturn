@@ -30,9 +30,11 @@ code in the sentence appears in the text it cites. Change "112 degrees" to "121 
 **What the checker cannot do:** it verifies quotes and figures, not meaning. A sentence can quote the chart accurately and still
 overstate it in words. That is why the evidence sits beside the letter and a person signs.
 
+![The proof workspace: a figure in the letter was changed, so its link to the chart is torn and signing is locked](docs/workspace.png)
+
 ## Try it
 
-Needs Node 24 or newer.
+Needs Node 22.18 or newer.
 
 ```bash
 npm install
@@ -49,7 +51,24 @@ node src/agent/cli.ts --help
 
 ## Results
 
-RESULTS_PENDING
+The agent was improved on twelve practice claims. Then its prompt and the proof checker were frozen, and six new claims were
+written by an agent that had not seen the prompt. They were [committed](src/data/heldout) before any model ran on them.
+
+| | Runs | Right path | Passed the proof check | Simulated money recovered | Model cost per claim |
+|---|---|---|---|---|---|
+| **New claims, Claude Haiku** | 18 | **17** | 18 | $470.24 of $470.24 | $0.011 |
+| New claims, form letter without AI | 6 | 2 | 0 | $0 | none |
+| Practice claims, Claude Haiku | 36 | 36 | 36 | $931.51 of $938.85 | $0.011 |
+| Practice claims, form letter without AI | 12 | 5 | 0 | $0 | none |
+
+Money is the average for one pass over each set. Haiku worked every claim three times.
+
+**The misses.** On one new claim the right answer was to write it off, and in one of three tries the agent asked the clinic a
+question instead. On one practice claim it corrected two of three lines, which left $22.03 unpaid.
+
+**What this does not show.** Eighteen invented claims are a small test, and the simulated insurer judges the evidence that was
+sent, not how well a letter is written. Real insurers are less predictable. Cost and time are as recorded and cannot be re-checked;
+everything else can, with `npm run verify`. The recorded set is 48 practice runs and 24 runs on new claims.
 
 ## How it works
 
@@ -60,8 +79,8 @@ RESULTS_PENDING
 | Folder | What it holds |
 |---|---|
 | `src/core` | Proof checker, billing rules (8-minute rule, deadlines), X12 835 remittance parser. Runs in the browser and Node. |
-| `src/agent` | The agent: tools served over MCP, Claude and Gemini drivers, command line |
-| `src/data` | Twelve invented denied claims with charts and policies |
+| `src/agent` | The agent: tools served over MCP, Claude and Gemini drivers, command line. The Gemini driver has not been run against the live service |
+| `src/data` | Eighteen invented denied claims with charts and policies: twelve for practice, six held out |
 | `src/payer` | Simulated insurer with fixed rules. The agent has no tool that can reach it. |
 | `app` | Landing page and clinic app |
 | `runs` | Recorded agent runs |

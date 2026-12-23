@@ -1,0 +1,78 @@
+{
+ "schema": 1,
+ "caseId": "h6",
+ "strategy": "baseline",
+ "trial": 1,
+ "recordedAt": "2026-12-23T22:47:28.529Z",
+ "steps": [],
+ "decision": {
+  "path": "appeal",
+  "whyDenied": "The payer denied this claim.",
+  "reasoning": [
+   {
+    "text": "The services were medically necessary and should be paid.",
+    "citations": []
+   }
+  ],
+  "confidence": "medium",
+  "letter": {
+   "subject": "Appeal of claim SB-40613",
+   "paragraphs": [
+    {
+     "text": "We are writing to appeal the denial of claim SB-40613.",
+     "citations": []
+    },
+    {
+     "text": "The patient required skilled physical therapy. The treatment was medically necessary, was provided by a licensed therapist and helped the patient make progress.",
+     "citations": []
+    },
+    {
+     "text": "We request that you reverse the denial and pay the claim in full.",
+     "citations": []
+    }
+   ],
+   "attachments": []
+  }
+ },
+ "check": {
+  "ok": false,
+  "problems": [
+   {
+    "where": "reasoning[0]",
+    "kind": "missing_citation",
+    "message": "Nothing on file is cited for: \"The services were medically necessary and should be paid.\""
+   },
+   {
+    "where": "reasoning",
+    "kind": "incomplete",
+    "message": "The reasoning must rest on at least one document."
+   },
+   {
+    "where": "letter.paragraphs[1]",
+    "kind": "missing_citation",
+    "message": "Nothing on file is cited for: \"The patient required skilled physical therapy.\""
+   },
+   {
+    "where": "letter",
+    "kind": "incomplete",
+    "message": "The letter cites no evidence."
+   }
+  ],
+  "statements": 4,
+  "citations": 0
+ },
+ "payer": {
+  "result": "upheld",
+  "recovered": 0,
+  "explanation": "The denial is upheld. We did not find: the progress report; a record showing which days the patient was actually treated."
+ },
+ "correctPath": true,
+ "usage": {
+  "model": "none",
+  "costUsd": 0,
+  "inputTokens": 0,
+  "cachedInputTokens": 0,
+  "outputTokens": 0,
+  "wallMs": 0
+ }
+}
