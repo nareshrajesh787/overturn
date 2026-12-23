@@ -144,6 +144,8 @@ describe('attacks found in review stay fixed', () => {
     'Please contact our billing department if you need any additional information.',
     'Thank you for your prompt attention to this matter.',
     'The supporting records are enclosed.',
+    'We ask that you reverse the denial and pay every line of claim HS-20417 as billed.',
+    'We ask that you reverse the denial and pay every denied line as billed.',
     'Dear Medicare Appeals Department:',
   ])('courtesy: %s', (text) => expect(uncited(text)).toEqual([]));
 
@@ -172,6 +174,7 @@ describe('attacks found in review stay fixed', () => {
   });
   test('ordinary ways of writing dates and counts are understood', () => {
     expect(letterKinds('Both lines are for March 16, 2026, and the 2 lines cover 1 visit.')).toEqual([]);
+    expect(letterKinds('Both denied lines, all two lines, were billed.')).toEqual([]);
     expect(extractFacts('visits on August 4 and 6, 2026').map((f) => f.value)).toEqual(['2026-08-04', '2026-08-06']);
     expect(letterKinds('She improved in 2026, between February and March.')).toEqual([]);
   });

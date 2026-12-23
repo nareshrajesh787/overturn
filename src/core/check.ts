@@ -10,7 +10,7 @@ const MIN_QUOTE = 8;
  * these words: one that also says anything about the patient, the care or what someone agreed to needs a citation.
  */
 const OPENING = /^(?:dear|to|re|regarding|we|i|please|thank|sincerely|respectfully|if|this letter|this is|enclosed|attached|the (?:enclosed|attached|following|supporting)|copies|for these reasons)\b/i;
-const COURTESY = new Set(`a accordingly account additional office billing administrative all allow am amount and any appeal appealing appeals appreciate are as ask asking at
+const COURTESY = new Set(`a accordingly account additional as-billed every office billing administrative all allow am amount and any appeal appealing appeals appreciate are as ask asking at
   attached attention balance be because-of behalf below billed both by call claim claims clinic concerning consider consideration contact copies copy date dated
   dates dear decision denial denials denied determination each enclosed first-level following for formal formally forward from full further glad happy have
   hear hearing id if in included information is issue it its letter level line lines listed look looking matter may me member need notes number of on or our
