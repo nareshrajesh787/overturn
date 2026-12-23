@@ -53,9 +53,12 @@ export const CARC: Record<string, string> = {
 
 export const RARC: Record<string, string> = {
   M25: 'The information does not support this level of service',
+  M62: 'The authorization number is missing or invalid',
   M127: 'The medical record for this service is missing',
   MA01: 'You may appeal this decision',
   MA130: 'The claim could not be processed and cannot be appealed; send a new claim',
+  N20: 'Not payable together with another service on the same date',
+  N54: 'The claim does not match what was authorized',
   N115: 'Decided under a local coverage determination',
   N237: 'The medical record is incomplete',
   N238: 'The physician-certified plan of care is incomplete',
