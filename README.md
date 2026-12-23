@@ -30,7 +30,7 @@ code in the sentence appears in the text it cites. Change "112 degrees" to "121 
 **What the checker cannot do:** it verifies quotes and figures, not meaning. A sentence can quote the chart accurately and still
 overstate it in words. That is why the evidence sits beside the letter and a person signs.
 
-![The proof workspace: a figure in the letter was changed, so its link to the chart is torn and signing is locked](docs/workspace.png)
+![The proof workspace: each sentence of the letter is linked to the exact line in the record that supports it](docs/workspace.png)
 
 ## Try it
 
