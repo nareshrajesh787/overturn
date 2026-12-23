@@ -82,6 +82,8 @@ function reviewCorrection(a: Answer, decision: Decision): PayerDecision {
   const fixed = a.corrections.filter((ok) => changes.some((c) => c.line === ok.line)).map((ok) => ok.line);
   const left = a.corrections.filter((ok) => !fixed.includes(ok.line)).map((ok) => ok.line);
   if (left.length > 0 && a.allCorrections) return result('rejected', a.toCorrection);
+  // When the payer holds the whole claim, fixing it releases every line, including those that needed no change.
+  if (a.allCorrections) return payLines(a, Object.keys(a.pays).map(Number), '');
   return payLines(a, fixed, `Still denied as first billed: line ${left.join(', line ')}.`);
 }
 

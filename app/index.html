@@ -207,15 +207,16 @@
 
 <section class="results" id="results" aria-labelledby="results-h" hidden>
   <div class="wrap">
-    <h2 id="results-h">Tested on twelve made-up cases</h2>
-    <p class="lede">We wrote twelve denials with known right answers and a simulated payer that follows fixed rules. No real clinic, patient or payer is in these numbers.</p>
+    <h2 id="results-h">Tested on claims it had never seen</h2>
+    <p class="lede">We improved the agent on twelve practice claims, then stopped changing it and gave it six new ones. Every claim is made up, with a known right answer and a simulated payer that follows fixed rules.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Results by model">
       <table>
         <thead><tr><th scope="col">Model</th><th scope="col">Chose the right path</th><th scope="col">Passed the fact check</th><th scope="col">Simulated money recovered</th><th scope="col">Cost per claim</th><th scope="col">Time per claim</th></tr></thead>
-        <tbody></tbody>
+        <tbody data-set="unseen" hidden><tr class="group"><th scope="rowgroup" colspan="6">Six new claims</th></tr></tbody>
+        <tbody data-set="practice" hidden><tr class="group"><th scope="rowgroup" colspan="6">Twelve practice claims, used while building it</th></tr></tbody>
       </table>
     </div>
-    <p class="notes small soft">Computed from the recorded runs in the repository when this page was built.</p>
+    <p class="notes small soft">Computed from the recorded runs in the repository when this page was built. The payer judges the evidence sent, not how well a letter is written, so these numbers show whether the agent finds the right step and the right proof.</p>
   </div>
 </section>
 

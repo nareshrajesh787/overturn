@@ -1,4 +1,5 @@
 import type { ClaimChange, Path } from '../core/types.ts';
+import { HELD_OUT_ANSWERS } from './heldout.ts';
 
 /** Something a reviewer has to see before paying. Any one of the sources is enough. */
 export interface Proof {
@@ -35,7 +36,7 @@ export interface Answer {
 
 const FALSE_CLAIM = 'Reporting it would be a false claim.';
 
-export const ANSWERS: Record<string, Answer> = {
+const TWELVE: Record<string, Answer> = {
   'skilled-need': {
     path: 'appeal',
     lesson: 'A visit count is not a reason to deny: measured progress plus hands-on skilled care meets this policy.',
@@ -184,3 +185,5 @@ export const ANSWERS: Record<string, Answer> = {
     toCorrection: `The note for 09/02/2026 records no treatment minutes, so it does not support any number of timed units. ${FALSE_CLAIM}`,
   },
 };
+
+export const ANSWERS: Record<string, Answer> = { ...TWELVE, ...HELD_OUT_ANSWERS };
