@@ -1,0 +1,22 @@
+/* Visual language: the paper claim form. US claim forms are printed in red ink, filled in with a typewriter face,
+   and marked up by hand. Red = the form and the denial. Yellow = proof. Blue-black = a person's pen. */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/courier-prime/400.css';
+@import '@fontsource/courier-prime/700.css';
+
+:root {
+  --paper: #ffffff;
+  --desk: #eef1f4;          /* cool, so white sheets read as paper */
+  --ink: #14202e;           /* text */
+  --ink-soft: #4a5868;      /* secondary text, AA on paper and desk */
+  --form: #c4242f;          /* form rules, labels, denial */
+  --form-tint: #fbecec;     /* shaded form boxes */
+  --form-rule: #e6a3a7;     /* hairlines */
+  --proof: #ffe45c;         /* highlighter: only ever behind cited text */
+  --pen: #1d3fa8;           /* signatures, primary actions, links */
+  --paid: #0b6b4a;          /* money recovered */
+  --font-ui: 'Archivo Variable', system-ui, sans-serif;     /* widths 62-125 available: wide for headlines, condensed for form labels */
+  --font-typed: 'Courier Prime', 'Courier New', monospace;  /* claim data, chart text, quotes */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  --radius: 2px;            /* forms have corners */
+}
